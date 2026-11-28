@@ -1,6 +1,6 @@
 // Copyright 2026 朱旭. All rights reserved.
 
-#include "service/auth_service.h"
+#include "src/service/auth_service.h"
 
 #include <algorithm>
 #include <string>

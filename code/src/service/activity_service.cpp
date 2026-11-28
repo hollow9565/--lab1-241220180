@@ -1,18 +1,19 @@
 // Copyright 2026 朱旭. All rights reserved.
 
-#include "service/activity_service.h"
+#include "src/service/activity_service.h"
 
 #include <algorithm>
+#include <cstdint>
 #include <string>
 #include <vector>
-#include "domain/text_util.h"
-#include "service/audit_notify.h"
+#include "src/domain/text_util.h"
+#include "src/service/audit_notify.h"
 
 namespace ticket {
 namespace {
 
 // 场次结束时间按开始后 3 小时计算（本系统不做座位与时长配置）。
-const long long kSessionDuration = 3 * 3600;
+const int64_t kSessionDuration = 3 * 3600;
 
 }  // namespace
 
@@ -93,7 +94,7 @@ Result ActivityService::UpdateDraft(int activity_id,
   return Result::Ok("草稿已更新");
 }
 
-Result ActivityService::AddSession(int activity_id, long long start_time,
+Result ActivityService::AddSession(int activity_id, int64_t start_time,
                                    int capacity, int* session_id) {
   Activity* a = core_.store.FindActivity(activity_id);
   if (a == nullptr) return Result::Fail("活动不存在");
@@ -114,7 +115,7 @@ Result ActivityService::AddSession(int activity_id, long long start_time,
 }
 
 Result ActivityService::AddTicketType(int session_id, const std::string& name,
-                                      long long price_cents, int stock,
+                                      int64_t price_cents, int stock,
                                       bool real_name, int* type_id) {
   Session* s = core_.store.FindSession(session_id);
   if (s == nullptr) return Result::Fail("场次不存在");
@@ -213,7 +214,7 @@ Result ActivityService::Publish(int activity_id, int operator_id) {
   }
   if (a->sale_start <= 0) return Result::Fail("发布前必须设置开售时间");
   a->status = ActivityStatus::kPublished;
-  long long now = core_.clock.Now();
+  int64_t now = core_.clock.Now();
   for (auto* s : core_.store.SessionsOf(activity_id)) {
     if (s->status == SessionStatus::kCancelled) continue;
     s->status = (now >= a->sale_start) ? SessionStatus::kOnSale
@@ -302,7 +303,7 @@ int ActivityService::CapacityOfSession(int session_id) const {
   return s == nullptr ? 0 : s->capacity;
 }
 
-void ActivityService::RefreshSessionStates(long long now) {
+void ActivityService::RefreshSessionStates(int64_t now) {
   for (auto& s : core_.store.sessions) {
     if (s.status == SessionStatus::kCancelled) continue;
     const Activity* a = core_.store.FindActivity(s.activity_id);

@@ -1,17 +1,18 @@
 // Copyright 2026 朱旭. All rights reserved.
 
-#include "service/refund_service.h"
+#include "src/service/refund_service.h"
 
 #include <algorithm>
+#include <cstdint>
 #include <string>
 #include <vector>
-#include "domain/text_util.h"
-#include "service/audit_notify.h"
+#include "src/domain/text_util.h"
+#include "src/service/audit_notify.h"
 
 namespace ticket {
 namespace {
 
-const long long kRefundCutoff = 24 * 3600;  // REQ-018：开始前 24 小时
+const int64_t kRefundCutoff = 24 * 3600;  // REQ-018：开始前 24 小时
 
 bool HasActiveTicketInSession(const Store& store, int user_id, int session_id) {
   for (const auto& o : store.orders) {
@@ -39,14 +40,14 @@ Result RefundService::Request(const std::string& ticket_no, int user_id,
   }
   Session* session = core_.store.FindSession(ticket->session_id);
   if (session == nullptr) return Result::Fail("场次不存在");
-  long long now = core_.clock.Now();
+  int64_t now = core_.clock.Now();
   if (now > session->start_time - kRefundCutoff) {
     return Result::Fail("已过退票截止时间（场次开始前 24 小时）");
   }
   if (Trim(reason).empty()) return Result::Fail("请填写退票原因");
 
   TicketType* type = core_.store.FindTicketType(ticket->ticket_type_id);
-  long long amount = type == nullptr ? 0 : type->price_cents;
+  int64_t amount = type == nullptr ? 0 : type->price_cents;
   Refund r;
   r.id = core_.store.next_refund_id++;
   r.refund_no = core_.store.NewRefundNo(now, r.id);
@@ -87,7 +88,7 @@ Result RefundService::Execute(const std::string& refund_no) {
 
 Result RefundService::FinishRefund(Refund* refund, bool success,
                                    const std::string& note) {
-  long long now = core_.clock.Now();
+  int64_t now = core_.clock.Now();
   refund->updated_at = now;
   if (!success) {
     refund->status = RefundStatus::kFailed;
@@ -160,7 +161,7 @@ Result RefundService::CancelActivity(int activity_id, int operator_id,
   if (activity->status != ActivityStatus::kPublished) {
     return Result::Fail("只有已发布的活动可以取消");
   }
-  long long now = core_.clock.Now();
+  int64_t now = core_.clock.Now();
   for (auto* session : core_.store.SessionsOf(activity_id)) {
     if (!force && now > session->start_time - kRefundCutoff) {
       return Result::Fail("开场前 24 小时内组织者不能申请取消，请联系平台");

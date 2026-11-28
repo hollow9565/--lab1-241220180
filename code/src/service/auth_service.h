@@ -1,12 +1,12 @@
 // Copyright 2026 朱旭. All rights reserved.
 // 认证与授权：登录、角色切换、越权判定（REQ-002、REQ-003、REQ-004）。
 
-#ifndef TICKET_SERVICE_AUTH_SERVICE_H_
-#define TICKET_SERVICE_AUTH_SERVICE_H_
+#ifndef SRC_SERVICE_AUTH_SERVICE_H_
+#define SRC_SERVICE_AUTH_SERVICE_H_
 
 #include <string>
-#include "core.h"
-#include "service/result.h"
+#include "src/core.h"
+#include "src/service/result.h"
 
 namespace ticket {
 
@@ -26,4 +26,4 @@ class AuthService {
 
 }  // namespace ticket
 
-#endif  // TICKET_SERVICE_AUTH_SERVICE_H_
+#endif  // SRC_SERVICE_AUTH_SERVICE_H_

@@ -1,8 +1,8 @@
 // Copyright 2026 朱旭. All rights reserved.
 // 界面主题：配色、字号与间距，保证四类客户端使用同一套设计语言。
 
-#ifndef TICKET_UI_THEME_H_
-#define TICKET_UI_THEME_H_
+#ifndef SRC_UI_THEME_H_
+#define SRC_UI_THEME_H_
 
 #ifndef NOMINMAX
 #define NOMINMAX
@@ -40,4 +40,4 @@ COLORREF StatusColor(int status_code);
 }  // namespace ui
 }  // namespace ticket
 
-#endif  // TICKET_UI_THEME_H_
+#endif  // SRC_UI_THEME_H_

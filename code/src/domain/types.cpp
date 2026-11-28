@@ -1,7 +1,8 @@
 // Copyright 2026 朱旭. All rights reserved.
 // 枚举与中文显示名的映射，便于界面与导出统一取词。
 
-#include "domain/types.h"
+#include "src/domain/types.h"
+
 
 
 

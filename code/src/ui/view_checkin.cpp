@@ -2,10 +2,11 @@
 // 检票端：扫码核验、人工复核与签到统计。
 
 #include <algorithm>
+#include <cstdint>
 #include <string>
 #include <vector>
-#include "domain/text_util.h"
-#include "ui/view.h"
+#include "src/domain/text_util.h"
+#include "src/ui/view.h"
 
 namespace ticket {
 namespace ui {
@@ -112,7 +113,7 @@ void DrawCheckerVerify(AppState& state, Ui& ui, const Rect& area) {
   ui.Progress(Rect(stats.x + 20, stats.y + 126, stats.w - 40, 8), rate,
               kSuccess);
   c.Text(Rect(stats.x + 20, stats.y + 142, stats.w - 40, 20),
-         "签到率 " + LlToStr(static_cast<long long>(rate * 100)) + "%", 11,
+         "签到率 " + LlToStr(static_cast<int64_t>(rate * 100)) + "%", 11,
          kMuted);
 
   c.Text(Rect(stats.x + 20, stats.y + 180, 300, 22), "最近签到记录", 13, kText,

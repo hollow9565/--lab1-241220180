@@ -1,14 +1,14 @@
 // Copyright 2026 朱旭. All rights reserved.
 // 退款与取消：按票退款、失败重试、活动取消全额退（REQ-019、REQ-020、REQ-044）。
 
-#ifndef TICKET_SERVICE_REFUND_SERVICE_H_
-#define TICKET_SERVICE_REFUND_SERVICE_H_
+#ifndef SRC_SERVICE_REFUND_SERVICE_H_
+#define SRC_SERVICE_REFUND_SERVICE_H_
 
 #include <string>
 #include <vector>
-#include "core.h"
-#include "service/result.h"
-#include "service/waitlist_service.h"
+#include "src/core.h"
+#include "src/service/result.h"
+#include "src/service/waitlist_service.h"
 
 namespace ticket {
 
@@ -37,4 +37,4 @@ class RefundService {
 
 }  // namespace ticket
 
-#endif  // TICKET_SERVICE_REFUND_SERVICE_H_
+#endif  // SRC_SERVICE_REFUND_SERVICE_H_

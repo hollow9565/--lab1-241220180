@@ -1,16 +1,16 @@
 // Copyright 2026 朱旭. All rights reserved.
 // 定时任务：超时取消、候补递补、缺席标记、场次与活动结束（REQ-008、REQ-013、REQ-024）。
 
-#ifndef TICKET_SERVICE_SCHEDULER_H_
-#define TICKET_SERVICE_SCHEDULER_H_
+#ifndef SRC_SERVICE_SCHEDULER_H_
+#define SRC_SERVICE_SCHEDULER_H_
 
-#include "core.h"
-#include "service/activity_service.h"
-#include "service/checkin_service.h"
-#include "service/inventory_service.h"
-#include "service/refund_service.h"
-#include "service/trade_service.h"
-#include "service/waitlist_service.h"
+#include "src/core.h"
+#include "src/service/activity_service.h"
+#include "src/service/checkin_service.h"
+#include "src/service/inventory_service.h"
+#include "src/service/refund_service.h"
+#include "src/service/trade_service.h"
+#include "src/service/waitlist_service.h"
 
 namespace ticket {
 
@@ -41,4 +41,4 @@ class Scheduler {
 
 }  // namespace ticket
 
-#endif  // TICKET_SERVICE_SCHEDULER_H_
+#endif  // SRC_SERVICE_SCHEDULER_H_

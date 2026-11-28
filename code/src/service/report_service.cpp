@@ -1,10 +1,10 @@
 // Copyright 2026 朱旭. All rights reserved.
 
-#include "service/report_service.h"
+#include "src/service/report_service.h"
 
 #include <fstream>
 #include <string>
-#include "domain/text_util.h"
+#include "src/domain/text_util.h"
 
 namespace ticket {
 

@@ -1,11 +1,11 @@
 // Copyright 2026 朱旭. All rights reserved.
 // 程序入口：默认打开桌面窗口；--shot 参数导出各视图截图。
 
+#include <windows.h>
 #include <cstdio>
 #include <string>
-#include <windows.h>
-#include "domain/text_util.h"
-#include "ui/app_window.h"
+#include "src/domain/text_util.h"
+#include "src/ui/app_window.h"
 
 int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR command_line,
                     int show_command) {

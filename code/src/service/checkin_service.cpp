@@ -1,23 +1,24 @@
 // Copyright 2026 朱旭. All rights reserved.
 
-#include "service/checkin_service.h"
+#include "src/service/checkin_service.h"
 
+#include <cstdint>
 #include <string>
-#include "domain/text_util.h"
-#include "service/audit_notify.h"
+#include "src/domain/text_util.h"
+#include "src/service/audit_notify.h"
 
 namespace ticket {
 namespace {
 
-const long long kOpenBefore = 2 * 3600;   // 开始前 2 小时开放签到
-const long long kCloseAfter = 1 * 3600;   // 开始后 1 小时停止签到
-const long long kAbsentDelay = 2 * 3600;  // 结束后 2 小时标记缺席
-const long long kSessionDuration = 3 * 3600;
+const int64_t kOpenBefore = 2 * 3600;   // 开始前 2 小时开放签到
+const int64_t kCloseAfter = 1 * 3600;   // 开始后 1 小时停止签到
+const int64_t kAbsentDelay = 2 * 3600;  // 结束后 2 小时标记缺席
+const int64_t kSessionDuration = 3 * 3600;
 
 }  // namespace
 
 bool CheckinService::InCheckinWindow(const Session& session) const {
-  long long now = core_.clock.Now();
+  int64_t now = core_.clock.Now();
   return now >= session.start_time - kOpenBefore &&
          now <= session.start_time + kCloseAfter;
 }
@@ -161,7 +162,7 @@ Result CheckinService::Undo(const std::string& ticket_no,
 }
 
 int CheckinService::MarkAbsent() {
-  long long now = core_.clock.Now();
+  int64_t now = core_.clock.Now();
   int count = 0;
   for (auto& t : core_.store.tickets) {
     if (t.status != TicketStatus::kIssued) continue;

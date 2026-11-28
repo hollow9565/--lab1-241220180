@@ -1,6 +1,6 @@
 // Copyright 2026 朱旭. All rights reserved.
 
-#include "app.h"
+#include "src/app.h"
 
 #include <string>
 
@@ -16,7 +16,7 @@ App::App(const std::string& data_dir)
       refund(core, waitlist),
       report(core),
       scheduler(core, trade, waitlist, checkin, activity),
-      data_dir_(data_dir) {}
+      data_dir_(data_dir) {}  // NOLINT(whitespace/indent_namespace)
 
 bool App::Init() { return core.Initialize(data_dir_); }
 

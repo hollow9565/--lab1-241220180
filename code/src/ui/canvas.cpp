@@ -1,11 +1,11 @@
 // Copyright 2026 朱旭. All rights reserved.
 
-#include "ui/canvas.h"
+#include "src/ui/canvas.h"
 
 #include <algorithm>
 #include <string>
-#include "domain/text_util.h"
-#include "ui/theme.h"
+#include "src/domain/text_util.h"
+#include "src/ui/theme.h"
 
 namespace ticket {
 namespace ui {

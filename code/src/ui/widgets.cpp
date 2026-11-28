@@ -1,14 +1,14 @@
 // Copyright 2026 朱旭. All rights reserved.
 // 立即模式控件：绘制的同时登记命中区域，点击由主窗口统一分发。
 
-#include <cstdint>
 #include <algorithm>
+#include <cstdint>
 #include <functional>
 #include <string>
 #include <utility>
 #include <vector>
-#include "domain/text_util.h"
-#include "ui/view.h"
+#include "src/domain/text_util.h"
+#include "src/ui/view.h"
 
 namespace ticket {
 namespace ui {

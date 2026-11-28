@@ -1,11 +1,12 @@
 // Copyright 2026 朱旭. All rights reserved.
 // 库存与容量控制：锁定、释放、售出、退款回补（REQ-010、REQ-033）。
 
-#ifndef TICKET_SERVICE_INVENTORY_SERVICE_H_
-#define TICKET_SERVICE_INVENTORY_SERVICE_H_
+#ifndef SRC_SERVICE_INVENTORY_SERVICE_H_
+#define SRC_SERVICE_INVENTORY_SERVICE_H_
 
-#include "core.h"
-#include "service/result.h"
+#include <cstdint>
+#include "src/core.h"
+#include "src/service/result.h"
 
 namespace ticket {
 
@@ -22,7 +23,7 @@ class InventoryService {
   // 退款成功：已售减一并回到可售。
   void ReturnOne(TicketType* type);
   // 根据时间与库存刷新票种与场次状态。
-  void RefreshStatus(TicketType* type, long long now);
+  void RefreshStatus(TicketType* type, int64_t now);
   int SoldOfSession(int session_id) const;
 
  private:
@@ -31,4 +32,4 @@ class InventoryService {
 
 }  // namespace ticket
 
-#endif  // TICKET_SERVICE_INVENTORY_SERVICE_H_
+#endif  // SRC_SERVICE_INVENTORY_SERVICE_H_

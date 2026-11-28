@@ -1,14 +1,15 @@
 // Copyright 2026 朱旭. All rights reserved.
 // 组织者端：活动管理、新建活动、统计报表与名单导出。
 
-#include <cstdio>
 #include <algorithm>
+#include <cstdint>
+#include <cstdio>
 #include <functional>
 #include <string>
 #include <utility>
 #include <vector>
-#include "domain/text_util.h"
-#include "ui/view.h"
+#include "src/domain/text_util.h"
+#include "src/ui/view.h"
 
 namespace ticket {
 namespace ui {
@@ -204,7 +205,7 @@ void DrawOrganizerCreate(AppState& state, Ui& ui, const Rect& area) {
       state.Toast(created.message);
       return;
     }
-    long long session_time = ParseDateTime(state.Field(6));
+    int64_t session_time = ParseDateTime(state.Field(6));
     int session_id = 0;
     Result added = state.app.activity.AddSession(
         activity_id, session_time, StrToInt(state.Field(3), 300), &session_id);
@@ -212,7 +213,7 @@ void DrawOrganizerCreate(AppState& state, Ui& ui, const Rect& area) {
       state.Toast(added.message);
       return;
     }
-    long long price = static_cast<long long>(
+    int64_t price = static_cast<int64_t>(
         std::atof(state.Field(4).c_str()) * 100.0);
     Result type_result = state.app.activity.AddTicketType(
         session_id, "普通票", price, StrToInt(state.Field(5), 300), true,
@@ -272,7 +273,7 @@ void DrawOrganizerStats(AppState& state, Ui& ui, const Rect& area) {
   Card cards[4] = {
       {"售票数", IntToStr(stats.valid_tickets), kText},
       {"签到数", IntToStr(stats.used), kSuccess},
-      {"有效签到率", LlToStr(static_cast<long long>(stats.checkin_rate)) + "%",
+      {"有效签到率", LlToStr(static_cast<int64_t>(stats.checkin_rate)) + "%",
        kPrimary},
       {"收入", Money(stats.revenue_cents), kAccent},
   };

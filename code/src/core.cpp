@@ -1,10 +1,10 @@
 // Copyright 2026 朱旭. All rights reserved.
 
-#include "core.h"
+#include "src/core.h"
 
-#include <string>
 #include <windows.h>
-#include "domain/text_util.h"
+#include <string>
+#include "src/domain/text_util.h"
 
 namespace ticket {
 

@@ -1,13 +1,13 @@
 // Copyright 2026 朱旭. All rights reserved.
 // 交易与出票：下单锁库存、支付、出票、取消、动态二维码（REQ-012～REQ-015）。
 
-#ifndef TICKET_SERVICE_TRADE_SERVICE_H_
-#define TICKET_SERVICE_TRADE_SERVICE_H_
+#ifndef SRC_SERVICE_TRADE_SERVICE_H_
+#define SRC_SERVICE_TRADE_SERVICE_H_
 
 #include <string>
 #include <vector>
-#include "core.h"
-#include "service/result.h"
+#include "src/core.h"
+#include "src/service/result.h"
 
 namespace ticket {
 
@@ -45,4 +45,4 @@ class TradeService {
 
 }  // namespace ticket
 
-#endif  // TICKET_SERVICE_TRADE_SERVICE_H_
+#endif  // SRC_SERVICE_TRADE_SERVICE_H_

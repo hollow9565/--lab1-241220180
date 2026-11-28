@@ -2,9 +2,10 @@
 // 领域模型：活动票务与报名系统的全部业务实体与状态枚举。
 // 对应实验二《UML 类图》中的 17 个核心类，字段与 REQ-030 的数据要求一致。
 
-#ifndef TICKET_DOMAIN_TYPES_H_
-#define TICKET_DOMAIN_TYPES_H_
+#ifndef SRC_DOMAIN_TYPES_H_
+#define SRC_DOMAIN_TYPES_H_
 
+#include <cstdint>
 #include <string>
 #include <vector>
 
@@ -113,7 +114,7 @@ struct Activity {
   std::string phone;
   int organizer_id = 0;
   ActivityStatus status = ActivityStatus::kDraft;
-  long long sale_start = 0;        // 开售时间（epoch 秒）
+  int64_t sale_start = 0;        // 开售时间（epoch 秒）
   std::string reject_reason;       // 驳回原因（REQ-006）
   bool poster_uploaded = false;    // 封面海报（REQ-005）
   bool has_change_pending = false;  // 是否存在待审核的变更
@@ -122,7 +123,7 @@ struct Activity {
 struct Session {
   int id = 0;
   int activity_id = 0;
-  long long start_time = 0;
+  int64_t start_time = 0;
   int capacity = 0;
   SessionStatus status = SessionStatus::kPendingSale;
 };
@@ -132,7 +133,7 @@ struct TicketType {
   int session_id = 0;
   int activity_id = 0;
   std::string name;
-  long long price_cents = 0;
+  int64_t price_cents = 0;
   int stock_total = 0;
   int stock_sold = 0;
   int stock_locked = 0;
@@ -152,11 +153,11 @@ struct Order {
   int session_id = 0;
   int ticket_type_id = 0;
   int quantity = 0;
-  long long amount_cents = 0;
+  int64_t amount_cents = 0;
   OrderStatus status = OrderStatus::kPendingPay;
-  long long created_at = 0;
-  long long expire_at = 0;
-  long long paid_at = 0;
+  int64_t created_at = 0;
+  int64_t expire_at = 0;
+  int64_t paid_at = 0;
   // 观演人快照：name|证件后四位，多条以 ';' 分隔，支付出票时逐条生成票。
   std::string attendee_snapshot;
 };
@@ -170,9 +171,9 @@ struct Ticket {
   std::string attendee_name;
   std::string id_tail;        // 证件后四位（脱敏，REQ-042）
   std::string qr_token;       // 动态二维码令牌（REQ-014）
-  long long qr_issued_at = 0;  // 令牌签发时间，30 秒刷新
+  int64_t qr_issued_at = 0;  // 令牌签发时间，30 秒刷新
   TicketStatus status = TicketStatus::kIssued;
-  long long used_at = 0;
+  int64_t used_at = 0;
   std::string review_by;      // 人工复核人（REQ-023）
   std::string review_reason;
 };
@@ -182,8 +183,8 @@ struct WaitlistEntry {
   int user_id = 0;
   int session_id = 0;
   int ticket_type_id = 0;
-  long long joined_at = 0;
-  long long pay_deadline = 0;
+  int64_t joined_at = 0;
+  int64_t pay_deadline = 0;
   WaitlistStatus status = WaitlistStatus::kWaiting;
   std::string promoted_order_no;
 };
@@ -191,7 +192,7 @@ struct WaitlistEntry {
 struct Checkin {
   int id = 0;
   std::string ticket_no;
-  long long checkin_time = 0;
+  int64_t checkin_time = 0;
   CheckinMethod method = CheckinMethod::kQr;
   std::string operator_name;
   std::string note;
@@ -202,11 +203,11 @@ struct Refund {
   std::string refund_no;
   std::string order_no;
   std::string ticket_no;
-  long long amount_cents = 0;
+  int64_t amount_cents = 0;
   RefundStatus status = RefundStatus::kApplying;
   int retry_count = 0;
-  long long created_at = 0;
-  long long updated_at = 0;
+  int64_t created_at = 0;
+  int64_t updated_at = 0;
   std::string reason;
   bool simulated_failure = false;  // 用于演示 REQ-044 的失败分支
 };
@@ -217,12 +218,12 @@ struct Notification {
   std::string kind;
   std::string channel;   // 站内信 / 模拟短信
   std::string content;
-  long long created_at = 0;
+  int64_t created_at = 0;
 };
 
 struct AuditLog {
   int id = 0;
-  long long time = 0;
+  int64_t time = 0;
   int operator_id = 0;
   Role role = Role::kParticipant;
   std::string action;
@@ -254,4 +255,4 @@ int RoleToInt(Role v);
 
 }  // namespace ticket
 
-#endif  // TICKET_DOMAIN_TYPES_H_
+#endif  // SRC_DOMAIN_TYPES_H_

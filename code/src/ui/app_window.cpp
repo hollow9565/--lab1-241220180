@@ -1,12 +1,12 @@
 // Copyright 2026 朱旭. All rights reserved.
 
-#include "ui/app_window.h"
+#include "src/ui/app_window.h"
 
-#include <cstdio>
 #include <algorithm>
+#include <cstdio>
 #include <string>
 #include <vector>
-#include "domain/text_util.h"
+#include "src/domain/text_util.h"
 
 namespace ticket {
 namespace ui {

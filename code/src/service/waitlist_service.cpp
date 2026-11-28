@@ -1,18 +1,19 @@
 // Copyright 2026 朱旭. All rights reserved.
 
-#include "service/waitlist_service.h"
+#include "src/service/waitlist_service.h"
 
 #include <algorithm>
+#include <cstdint>
 #include <string>
 #include <vector>
-#include "domain/text_util.h"
-#include "service/audit_notify.h"
+#include "src/domain/text_util.h"
+#include "src/service/audit_notify.h"
 
 namespace ticket {
 namespace {
 
-const long long kStopBeforeStart = 2 * 3600;  // REQ-017：开始前 2 小时停止递补
-const long long kPromotePayWindow = 30 * 60;  // 被递补者 30 分钟内支付
+const int64_t kStopBeforeStart = 2 * 3600;  // REQ-017：开始前 2 小时停止递补
+const int64_t kPromotePayWindow = 30 * 60;  // 被递补者 30 分钟内支付
 const int kMaxActive = 3;                     // 最多同时 3 条有效候补
 
 std::string PhoneTail(const std::string& phone) {
@@ -37,7 +38,7 @@ Result WaitlistService::Join(int user_id, int ticket_type_id) {
   if (type->Available() > 0) {
     return Result::Fail("该票种仍有票，可直接购买");
   }
-  long long now = core_.clock.Now();
+  int64_t now = core_.clock.Now();
   if (now >= session->start_time - kStopBeforeStart) {
     return Result::Fail("场次开始前 2 小时已停止候补");
   }
@@ -81,7 +82,7 @@ int WaitlistService::PromoteFor(int ticket_type_id) {
   if (type == nullptr) return 0;
   Session* session = core_.store.FindSession(type->session_id);
   if (session == nullptr) return 0;
-  long long now = core_.clock.Now();
+  int64_t now = core_.clock.Now();
   if (now >= session->start_time - kStopBeforeStart) return 0;
   if (type->status == TicketTypeStatus::kStopped) return 0;
 
@@ -127,7 +128,7 @@ int WaitlistService::PromoteFor(int ticket_type_id) {
 }
 
 int WaitlistService::ExpireOverdue() {
-  long long now = core_.clock.Now();
+  int64_t now = core_.clock.Now();
   int count = 0;
   for (auto& w : core_.store.waitlist) {
     if (w.status != WaitlistStatus::kPromoted) continue;

@@ -1,12 +1,13 @@
 // Copyright 2026 朱旭. All rights reserved.
 // 内存数据仓库：持有全部实体、负责编号生成与文件持久化（TSV）。
 
-#ifndef TICKET_DATA_STORE_H_
-#define TICKET_DATA_STORE_H_
+#ifndef SRC_DATA_STORE_H_
+#define SRC_DATA_STORE_H_
 
+#include <cstdint>
 #include <string>
 #include <vector>
-#include "domain/types.h"
+#include "src/domain/types.h"
 
 namespace ticket {
 
@@ -17,7 +18,7 @@ class Store {
   // 载入与保存：data_dir 下每个实体一个 .tsv 文件。
   bool Load(const std::string& data_dir);
   bool Save() const;
-  void Seed(long long now);  // 首次运行时写入演示数据
+  void Seed(int64_t now);  // 首次运行时写入演示数据
 
   std::string data_dir;
   bool dirty = false;
@@ -72,10 +73,10 @@ class Store {
   std::vector<Ticket*> TicketsOfOrder(int order_id);
   std::vector<Ticket*> TicketsOfSession(int session_id);
 
-  std::string NewOrderNo(long long now, int seq);
-  std::string NewTicketNo(long long now, int seq);
-  std::string NewRefundNo(long long now, int seq);
-  std::string NewActivityCode(long long now, int seq);
+  std::string NewOrderNo(int64_t now, int seq);
+  std::string NewTicketNo(int64_t now, int seq);
+  std::string NewRefundNo(int64_t now, int seq);
+  std::string NewActivityCode(int64_t now, int seq);
 
  private:
   bool LoadTable(const std::string& name,
@@ -87,4 +88,4 @@ class Store {
 
 }  // namespace ticket
 
-#endif  // TICKET_DATA_STORE_H_
+#endif  // SRC_DATA_STORE_H_

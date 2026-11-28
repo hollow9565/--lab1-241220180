@@ -1,11 +1,11 @@
 // Copyright 2026 朱旭. All rights reserved.
 // 审计日志与通知：对应 REQ-039（14 字段、只追加）与 REQ-026（站内信+短信）。
 
-#ifndef TICKET_SERVICE_AUDIT_NOTIFY_H_
-#define TICKET_SERVICE_AUDIT_NOTIFY_H_
+#ifndef SRC_SERVICE_AUDIT_NOTIFY_H_
+#define SRC_SERVICE_AUDIT_NOTIFY_H_
 
 #include <string>
-#include "core.h"
+#include "src/core.h"
 
 namespace ticket {
 namespace audit {
@@ -28,4 +28,4 @@ void Send(Core& core, int user_id, const std::string& kind,
 }  // namespace notify
 }  // namespace ticket
 
-#endif  // TICKET_SERVICE_AUDIT_NOTIFY_H_
+#endif  // SRC_SERVICE_AUDIT_NOTIFY_H_

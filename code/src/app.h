@@ -1,20 +1,20 @@
 // Copyright 2026 朱旭. All rights reserved.
 // 应用装配：把核心数据与各业务服务组装成一个可用的对象。
 
-#ifndef TICKET_APP_H_
-#define TICKET_APP_H_
+#ifndef SRC_APP_H_
+#define SRC_APP_H_
 
 #include <string>
-#include "core.h"
-#include "service/activity_service.h"
-#include "service/auth_service.h"
-#include "service/checkin_service.h"
-#include "service/inventory_service.h"
-#include "service/refund_service.h"
-#include "service/report_service.h"
-#include "service/scheduler.h"
-#include "service/trade_service.h"
-#include "service/waitlist_service.h"
+#include "src/core.h"
+#include "src/service/activity_service.h"
+#include "src/service/auth_service.h"
+#include "src/service/checkin_service.h"
+#include "src/service/inventory_service.h"
+#include "src/service/refund_service.h"
+#include "src/service/report_service.h"
+#include "src/service/scheduler.h"
+#include "src/service/trade_service.h"
+#include "src/service/waitlist_service.h"
 
 namespace ticket {
 
@@ -42,4 +42,4 @@ class App {
 
 }  // namespace ticket
 
-#endif  // TICKET_APP_H_
+#endif  // SRC_APP_H_

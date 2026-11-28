@@ -29,7 +29,7 @@ if not exist build\test mkdir build\test
 
 echo [1/2] building ticket_gui.exe ...
 cl /nologo /std:c++17 /utf-8 /EHsc /W3 /O2 /DUNICODE /D_UNICODE ^
- /DNOMINMAX /D_CRT_SECURE_NO_WARNINGS /Isrc /Fo:build\ /Fe:build\ticket_gui.exe ^
+ /DNOMINMAX /D_CRT_SECURE_NO_WARNINGS /I. /Fo:build\ /Fe:build\ticket_gui.exe ^
  %SRC% %UI% src\main.cpp ^
  /link /SUBSYSTEM:WINDOWS user32.lib gdi32.lib
 if errorlevel 1 (
@@ -39,7 +39,7 @@ if errorlevel 1 (
 
 echo [2/2] building ticket_tests.exe ...
 cl /nologo /std:c++17 /utf-8 /EHsc /W3 /O2 /DNOMINMAX /D_CRT_SECURE_NO_WARNINGS ^
- /Isrc /Fo:build\test\ /Fe:build\ticket_tests.exe ^
+ /I. /Fo:build\test\ /Fe:build\ticket_tests.exe ^
  %SRC% src\test\selftest.cpp src\test\test_main.cpp ^
  /link /SUBSYSTEM:CONSOLE user32.lib gdi32.lib
 if errorlevel 1 (

@@ -1,15 +1,16 @@
 // Copyright 2026 朱旭. All rights reserved.
 // 界面骨架：视图标识、全局状态与控件注册表（立即模式 GUI 的核心）。
 
-#ifndef TICKET_UI_VIEW_H_
-#define TICKET_UI_VIEW_H_
+#ifndef SRC_UI_VIEW_H_
+#define SRC_UI_VIEW_H_
 
+#include <cstdint>
 #include <functional>
 #include <string>
 #include <vector>
-#include "app.h"
-#include "ui/canvas.h"
-#include "ui/theme.h"
+#include "src/app.h"
+#include "src/ui/canvas.h"
+#include "src/ui/theme.h"
 
 namespace ticket {
 namespace ui {
@@ -45,7 +46,7 @@ struct AppState {
   int pending_delete = 0;
 
   std::string toast;
-  unsigned long long toast_until = 0;
+  uint64_t toast_until = 0;
   bool checkin_ok = false;
   std::string checkin_message;
   std::string checkin_ticket;
@@ -135,4 +136,4 @@ void DrawAdminLogs(AppState& state, Ui& ui, const Rect& area);
 }  // namespace ui
 }  // namespace ticket
 
-#endif  // TICKET_UI_VIEW_H_
+#endif  // SRC_UI_VIEW_H_

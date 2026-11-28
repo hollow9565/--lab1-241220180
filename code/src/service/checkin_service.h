@@ -1,12 +1,12 @@
 // Copyright 2026 朱旭. All rights reserved.
 // 现场签到：动态码核验、证件后四位、重复签到、人工复核与缺席标记。
 
-#ifndef TICKET_SERVICE_CHECKIN_SERVICE_H_
-#define TICKET_SERVICE_CHECKIN_SERVICE_H_
+#ifndef SRC_SERVICE_CHECKIN_SERVICE_H_
+#define SRC_SERVICE_CHECKIN_SERVICE_H_
 
 #include <string>
-#include "core.h"
-#include "service/result.h"
+#include "src/core.h"
+#include "src/service/result.h"
 
 namespace ticket {
 
@@ -39,4 +39,4 @@ class CheckinService {
 
 }  // namespace ticket
 
-#endif  // TICKET_SERVICE_CHECKIN_SERVICE_H_
+#endif  // SRC_SERVICE_CHECKIN_SERVICE_H_

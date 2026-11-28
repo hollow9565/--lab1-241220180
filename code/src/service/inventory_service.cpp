@@ -1,6 +1,8 @@
 // Copyright 2026 朱旭. All rights reserved.
 
-#include "service/inventory_service.h"
+#include "src/service/inventory_service.h"
+
+#include <cstdint>
 
 
 
@@ -43,7 +45,7 @@ void InventoryService::ReturnOne(TicketType* type) {
   core_.store.dirty = true;
 }
 
-void InventoryService::RefreshStatus(TicketType* type, long long now) {
+void InventoryService::RefreshStatus(TicketType* type, int64_t now) {
   if (type == nullptr) return;
   const Activity* act = core_.store.FindActivity(type->activity_id);
   const Session* session = core_.store.FindSession(type->session_id);

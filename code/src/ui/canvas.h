@@ -1,12 +1,12 @@
 // Copyright 2026 朱旭. All rights reserved.
 // 画布：封装 GDI 绘图，提供圆角矩形、文本对齐、徽章、表格等基础能力。
 
-#ifndef TICKET_UI_CANVAS_H_
-#define TICKET_UI_CANVAS_H_
+#ifndef SRC_UI_CANVAS_H_
+#define SRC_UI_CANVAS_H_
 
+#include <windows.h>
 #include <string>
 #include <unordered_map>
-#include <windows.h>
 
 namespace ticket {
 namespace ui {
@@ -75,4 +75,4 @@ class Canvas {
 }  // namespace ui
 }  // namespace ticket
 
-#endif  // TICKET_UI_CANVAS_H_
+#endif  // SRC_UI_CANVAS_H_

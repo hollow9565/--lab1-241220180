@@ -1,14 +1,15 @@
 // Copyright 2026 朱旭. All rights reserved.
 // 参与者端：活动发现、活动详情与下单、我的票夹、订单与候补。
 
-#include <cstdio>
 #include <algorithm>
+#include <cstdint>
+#include <cstdio>
 #include <functional>
 #include <string>
 #include <vector>
-#include "domain/text_util.h"
-#include "service/audit_notify.h"
-#include "ui/view.h"
+#include "src/domain/text_util.h"
+#include "src/service/audit_notify.h"
+#include "src/ui/view.h"
 
 namespace ticket {
 namespace ui {
@@ -37,8 +38,8 @@ void DrawCover(Canvas& c, const Rect& r, int seed, const std::string& label) {
 }
 
 std::string PriceRange(const Store& store, int activity_id) {
-  long long low = -1;
-  long long high = 0;
+  int64_t low = -1;
+  int64_t high = 0;
   for (const auto* type : const_cast<Store&>(store).TicketTypesOfActivity(
            activity_id)) {
     if (low < 0 || type->price_cents < low) low = type->price_cents;
@@ -285,7 +286,7 @@ void DrawParticipantDetail(AppState& state, Ui& ui, const Rect& area) {
   ui.Hit(plus, [&state]() { state.quantity = std::min(4, state.quantity + 1); });
 
   TicketType* selected_type = store.FindTicketType(state.type_id);
-  long long total = selected_type == nullptr
+  int64_t total = selected_type == nullptr
                         ? 0
                         : selected_type->price_cents * state.quantity;
   c.Text(Rect(panel.x + 24, panel.y + 104, 300, 30),

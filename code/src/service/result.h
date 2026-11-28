@@ -1,8 +1,8 @@
 // Copyright 2026 朱旭. All rights reserved.
 // 业务操作返回值：统一携带成功标志与面向用户的提示文案。
 
-#ifndef TICKET_SERVICE_RESULT_H_
-#define TICKET_SERVICE_RESULT_H_
+#ifndef SRC_SERVICE_RESULT_H_
+#define SRC_SERVICE_RESULT_H_
 
 #include <string>
 
@@ -28,4 +28,4 @@ struct Result {
 
 }  // namespace ticket
 
-#endif  // TICKET_SERVICE_RESULT_H_
+#endif  // SRC_SERVICE_RESULT_H_

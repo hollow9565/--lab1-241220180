@@ -1,13 +1,13 @@
 // Copyright 2026 朱旭. All rights reserved.
 // 候补与递补：FIFO 排队、30 分钟支付截止、开始前 2 小时停止（REQ-016、REQ-017）。
 
-#ifndef TICKET_SERVICE_WAITLIST_SERVICE_H_
-#define TICKET_SERVICE_WAITLIST_SERVICE_H_
+#ifndef SRC_SERVICE_WAITLIST_SERVICE_H_
+#define SRC_SERVICE_WAITLIST_SERVICE_H_
 
 #include <vector>
-#include "core.h"
-#include "service/result.h"
-#include "service/trade_service.h"
+#include "src/core.h"
+#include "src/service/result.h"
+#include "src/service/trade_service.h"
 
 namespace ticket {
 
@@ -34,4 +34,4 @@ class WaitlistService {
 
 }  // namespace ticket
 
-#endif  // TICKET_SERVICE_WAITLIST_SERVICE_H_
+#endif  // SRC_SERVICE_WAITLIST_SERVICE_H_

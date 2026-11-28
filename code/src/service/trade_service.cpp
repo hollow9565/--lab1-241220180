@@ -1,21 +1,22 @@
 // Copyright 2026 朱旭. All rights reserved.
 
-#include "service/trade_service.h"
+#include "src/service/trade_service.h"
 
-#include <cstdio>
 #include <algorithm>
+#include <cstdint>
+#include <cstdio>
 #include <string>
 #include <vector>
-#include "domain/text_util.h"
-#include "service/audit_notify.h"
+#include "src/domain/text_util.h"
+#include "src/service/audit_notify.h"
 
 namespace ticket {
 namespace {
 
-const long long kPayWindow = 15 * 60;        // REQ-012：锁库存 15 分钟
-const long long kBuyCutoff = 2 * 3600;       // REQ-018：开始前 2 小时停止购票
-const long long kQrRefresh = 30;             // REQ-014：二维码 30 秒刷新
-const long long kQrLife = 60;                // REQ-014：有效期 60 秒
+const int64_t kPayWindow = 15 * 60;        // REQ-012：锁库存 15 分钟
+const int64_t kBuyCutoff = 2 * 3600;       // REQ-018：开始前 2 小时停止购票
+const int64_t kQrRefresh = 30;             // REQ-014：二维码 30 秒刷新
+const int64_t kQrLife = 60;                // REQ-014：有效期 60 秒
 const int kLimitPerSession = 4;              // REQ-011：每场每人限购 4 张
 
 std::string EncodeAttendees(const std::vector<AttendeeInput>& people) {
@@ -44,7 +45,7 @@ std::vector<AttendeeInput> DecodeAttendees(const std::string& snapshot) {
 std::string NewQrToken(int ticket_id) {
   char buf[32];
   std::snprintf(buf, sizeof(buf), "QR%06d%s", ticket_id,
-                LlToStr(static_cast<long long>(std::rand()) % 97).c_str());
+                LlToStr(static_cast<int64_t>(std::rand()) % 97).c_str());
   return buf;
 }
 
@@ -84,7 +85,7 @@ OrderOutcome TradeService::CreateOrder(
     outcome.message = "场次已取消";
     return outcome;
   }
-  long long now = core_.clock.Now();
+  int64_t now = core_.clock.Now();
   if (now >= session->start_time - kBuyCutoff) {
     outcome.message = "已过购票截止时间（场次开始前 2 小时）";
     return outcome;
@@ -191,7 +192,7 @@ Result TradeService::Pay(const std::string& order_no) {
       order->status != OrderStatus::kPaid) {
     return Result::Fail("当前订单状态不允许支付");
   }
-  long long now = core_.clock.Now();
+  int64_t now = core_.clock.Now();
   if (order->status == OrderStatus::kPendingPay && now > order->expire_at) {
     CancelOrder(order_no, false);
     return Result::Fail("支付超时，订单已取消并释放库存");
@@ -226,7 +227,7 @@ Result TradeService::IssueTickets(Order* order,
   if (type->stock_locked < 0) type->stock_locked = 0;
   type->stock_sold += order->quantity;
 
-  long long now = core_.clock.Now();
+  int64_t now = core_.clock.Now();
   for (int i = 0; i < order->quantity; ++i) {
     AttendeeInput person = (i < static_cast<int>(people.size()))
                                ? people[i]
@@ -284,7 +285,7 @@ Result TradeService::CancelOrder(const std::string& order_no, bool by_user) {
 std::string TradeService::RefreshQr(const std::string& ticket_no) {
   Ticket* ticket = core_.store.FindTicket(ticket_no);
   if (ticket == nullptr) return "";
-  long long now = core_.clock.Now();
+  int64_t now = core_.clock.Now();
   if (now - ticket->qr_issued_at >= kQrRefresh) {
     ticket->qr_token = NewQrToken(ticket->id);
     ticket->qr_issued_at = now;
@@ -294,7 +295,7 @@ std::string TradeService::RefreshQr(const std::string& ticket_no) {
 }
 
 bool TradeService::QrValid(const Ticket& ticket) const {
-  long long now = core_.clock.Now();
+  int64_t now = core_.clock.Now();
   return now - ticket.qr_issued_at <= kQrLife;
 }
 

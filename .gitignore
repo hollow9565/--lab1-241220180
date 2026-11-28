@@ -1,0 +1,14 @@
+/build/
+/data/
+/shots/
+*.obj
+*.exe
+*.pdb
+*.ilk
+*.bmp
+*_log.txt
+# 报告与设计图不纳入远程仓库
+/UML/
+/screenshots/
+/实验报告.docx
+/实验报告.pdf

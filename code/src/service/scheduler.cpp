@@ -1,21 +1,22 @@
 // Copyright 2026 朱旭. All rights reserved.
 
-#include "service/scheduler.h"
+#include "src/service/scheduler.h"
 
+#include <cstdint>
 #include <string>
 #include <vector>
-#include "domain/text_util.h"
+#include "src/domain/text_util.h"
 
 namespace ticket {
 namespace {
-const long long kSessionDuration = 3 * 3600;
+const int64_t kSessionDuration = 3 * 3600;
 }  // namespace
 
 int Scheduler::Tick() {
   int handled = 0;
   handled += CancelExpiredOrders();
   handled += waitlist_.ExpireOverdue();
-  long long now = core_.clock.Now();
+  int64_t now = core_.clock.Now();
   activity_.RefreshSessionStates(now);
   for (auto& t : core_.store.ticket_types) {
     inventory_.RefreshStatus(&t, now);
@@ -32,7 +33,7 @@ int Scheduler::Tick() {
 }
 
 int Scheduler::CancelExpiredOrders() {
-  long long now = core_.clock.Now();
+  int64_t now = core_.clock.Now();
   int count = 0;
   std::vector<std::string> to_cancel;
   for (const auto& o : core_.store.orders) {
@@ -48,7 +49,7 @@ int Scheduler::CancelExpiredOrders() {
 }
 
 int Scheduler::EndFinishedActivities() {
-  long long now = core_.clock.Now();
+  int64_t now = core_.clock.Now();
   int count = 0;
   for (auto& a : core_.store.activities) {
     if (a.status != ActivityStatus::kPublished) continue;

@@ -1,8 +1,8 @@
 // Copyright 2026 朱旭. All rights reserved.
 // 单元测试：覆盖需求中的关键规则，输出逐条结果与汇总。
 
-#ifndef TICKET_TEST_SELFTEST_H_
-#define TICKET_TEST_SELFTEST_H_
+#ifndef SRC_TEST_SELFTEST_H_
+#define SRC_TEST_SELFTEST_H_
 
 namespace ticket {
 
@@ -11,4 +11,4 @@ int RunSelfTest();
 
 }  // namespace ticket
 
-#endif  // TICKET_TEST_SELFTEST_H_
+#endif  // SRC_TEST_SELFTEST_H_

@@ -4,8 +4,8 @@
 #include <functional>
 #include <string>
 #include <vector>
-#include "domain/text_util.h"
-#include "ui/view.h"
+#include "src/domain/text_util.h"
+#include "src/ui/view.h"
 
 namespace ticket {
 namespace ui {

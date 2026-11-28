@@ -1,12 +1,12 @@
 // Copyright 2026 朱旭. All rights reserved.
 // 应用核心：聚合数据仓库与时钟，供各业务服务使用。
 
-#ifndef TICKET_CORE_H_
-#define TICKET_CORE_H_
+#ifndef SRC_CORE_H_
+#define SRC_CORE_H_
 
 #include <string>
-#include "data/store.h"
-#include "domain/clock.h"
+#include "src/data/store.h"
+#include "src/domain/clock.h"
 
 namespace ticket {
 
@@ -24,4 +24,4 @@ class Core {
 
 }  // namespace ticket
 
-#endif  // TICKET_CORE_H_
+#endif  // SRC_CORE_H_

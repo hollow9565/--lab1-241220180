@@ -1,15 +1,16 @@
 // Copyright 2026 朱旭. All rights reserved.
 // 单元测试实现：每个用例使用独立的临时数据目录，互不影响。
 
-#include "test/selftest.h"
+#include "src/test/selftest.h"
 
+#include <windows.h>
+#include <cstdint>
 #include <cstdio>
 #include <memory>
 #include <string>
 #include <vector>
-#include <windows.h>
-#include "app.h"
-#include "domain/text_util.h"
+#include "src/app.h"
+#include "src/domain/text_util.h"
 
 namespace ticket {
 namespace {
@@ -32,7 +33,7 @@ void CheckImpl(bool ok, const char* expr, int line) {
 const char* kTables[] = {"users",          "activities",   "sessions",
                          "ticket_types",   "orders",       "tickets",
                          "waitlist",       "checkins",     "refunds",
-                         "notifications",  "audit_logs",   "meta"};
+                         "notifications",  "audit_logs",   "meta"};  // NOLINT
 
 std::unique_ptr<App> MakeApp(const std::string& name) {
   std::string dir = "data\\" + name;
@@ -59,7 +60,7 @@ int TypeOf(const Store& store, int session_id, const std::string& name) {
   return 0;
 }
 
-ActivityDraft MakeValidDraft(int organizer_id, long long sale_start) {
+ActivityDraft MakeValidDraft(int organizer_id, int64_t sale_start) {
   ActivityDraft d;
   d.name = "测试活动 · 单元测试用";
   d.category = "音乐会";
@@ -254,7 +255,9 @@ void TestCheckin() {
   VERIFY(app->trade.Pay(o.order->order_no).ok);
   std::string t1 = TicketNoOf(app->core.store, o.order->order_no, 0);
   std::string t2 = TicketNoOf(app->core.store, o.order->order_no, 1);
-  app->core.clock.Advance(3 * 86400 - 3600);  // 到开场前 1 小时
+  const Session* session_for_checkin =
+      app->core.store.FindSession(session_id);
+  app->core.clock.SetNow(session_for_checkin->start_time - 3600);
   Ticket* ticket = app->core.store.FindTicket(t1);
   app->trade.RefreshQr(t1);
   CheckinOutcome ok = app->checkin.Verify(ticket->qr_token, "7001", 3,
@@ -278,7 +281,7 @@ void TestCheckin() {
 void TestWaitlistPromotion() {
   g_case = "候补递补";
   auto app = MakeApp("t_wait");
-  long long now = app->core.clock.Now();
+  int64_t now = app->core.clock.Now();
   ActivityDraft d = MakeValidDraft(2, now);
   int activity_id = 0;
   VERIFY(app->activity.Create(d, &activity_id).ok);
@@ -328,7 +331,9 @@ void TestAbsentAndEnd() {
   VERIFY(o.ok);
   VERIFY(app->trade.Pay(o.order->order_no).ok);
   std::string t1 = TicketNoOf(app->core.store, o.order->order_no, 0);
-  app->core.clock.Advance(3 * 86400 - 3600);
+  const Session* session_for_absent =
+      app->core.store.FindSession(session_id);
+  app->core.clock.SetNow(session_for_absent->start_time - 3600);
   Ticket* ticket = app->core.store.FindTicket(t1);
   app->trade.RefreshQr(t1);
   VERIFY(app->checkin.Verify(ticket->qr_token, "5001", 3,
@@ -376,7 +381,7 @@ void TestStatsAndExport() {
 void TestCancelActivity() {
   g_case = "活动取消";
   auto app = MakeApp("t_cancel");
-  long long now = app->core.clock.Now();
+  int64_t now = app->core.clock.Now();
   ActivityDraft d = MakeValidDraft(2, now);
   int activity_id = 0;
   VERIFY(app->activity.Create(d, &activity_id).ok);

@@ -1,21 +1,22 @@
 // Copyright 2026 朱旭. All rights reserved.
 // TSV 持久化与内存索引的实现。
 
-#include "data/store.h"
+#include "src/data/store.h"
 
+#include <algorithm>
+#include <cstdint>
 #include <cstdio>
 #include <ctime>
-#include <algorithm>
 #include <fstream>
 #include <sstream>
 #include <string>
 #include <vector>
-#include "domain/text_util.h"
+#include "src/domain/text_util.h"
 
 namespace ticket {
 namespace {
 
-long long AtTime(long long base, int day_offset, int hour, int minute) {
+int64_t AtTime(int64_t base, int day_offset, int hour, int minute) {
   std::time_t t = static_cast<std::time_t>(base);
   std::tm tm_val = {};
   localtime_s(&tm_val, &t);
@@ -24,10 +25,10 @@ long long AtTime(long long base, int day_offset, int hour, int minute) {
   tm_val.tm_min = minute;
   tm_val.tm_sec = 0;
   tm_val.tm_isdst = -1;
-  return static_cast<long long>(std::mktime(&tm_val));
+  return static_cast<int64_t>(std::mktime(&tm_val));
 }
 
-std::string DigitsOnlyDate(long long epoch) {
+std::string DigitsOnlyDate(int64_t epoch) {
   std::string d = DateOf(epoch);  // 2026-10-25
   std::string out;
   for (char c : d) {
@@ -635,28 +636,28 @@ std::vector<Ticket*> Store::TicketsOfSession(int session_id) {
   return out;
 }
 
-std::string Store::NewOrderNo(long long now, int seq) {
+std::string Store::NewOrderNo(int64_t now, int seq) {
   char buf[32];
   std::snprintf(buf, sizeof(buf), "OD%s-%04d",
                 DigitsOnlyDate(now).c_str(), seq % 10000);
   return buf;
 }
 
-std::string Store::NewTicketNo(long long now, int seq) {
+std::string Store::NewTicketNo(int64_t now, int seq) {
   char buf[32];
   std::snprintf(buf, sizeof(buf), "TK%s-%05d",
                 DigitsOnlyDate(now).c_str(), seq % 100000);
   return buf;
 }
 
-std::string Store::NewRefundNo(long long now, int seq) {
+std::string Store::NewRefundNo(int64_t now, int seq) {
   char buf[32];
   std::snprintf(buf, sizeof(buf), "RF%s-%04d",
                 DigitsOnlyDate(now).c_str(), seq % 10000);
   return buf;
 }
 
-std::string Store::NewActivityCode(long long now, int seq) {
+std::string Store::NewActivityCode(int64_t now, int seq) {
   char buf[40];
   std::snprintf(buf, sizeof(buf), "ACT-%s-%04d",
                 DigitsOnlyDate(now).c_str(), seq % 10000);

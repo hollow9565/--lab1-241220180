@@ -1,16 +1,17 @@
 // Copyright 2026 朱旭. All rights reserved.
 // 首次运行的演示数据：四类用户、五个活动、六个场次与若干订单。
 
+#include <cstdint>
 #include <ctime>
 #include <utility>
 #include <vector>
-#include "data/store.h"
-#include "domain/text_util.h"
+#include "src/data/store.h"
+#include "src/domain/text_util.h"
 
 namespace ticket {
 namespace {
 
-long long AtTime(long long base, int day_offset, int hour, int minute) {
+int64_t AtTime(int64_t base, int day_offset, int hour, int minute) {
   std::time_t t = static_cast<std::time_t>(base);
   std::tm tm_val = {};
   localtime_s(&tm_val, &t);
@@ -19,7 +20,7 @@ long long AtTime(long long base, int day_offset, int hour, int minute) {
   tm_val.tm_min = minute;
   tm_val.tm_sec = 0;
   tm_val.tm_isdst = -1;
-  return static_cast<long long>(std::mktime(&tm_val));
+  return static_cast<int64_t>(std::mktime(&tm_val));
 }
 
 User MakeUser(int id, const char* name, const char* phone,
@@ -36,7 +37,7 @@ User MakeUser(int id, const char* name, const char* phone,
 
 }  // namespace
 
-void Store::Seed(long long now) {
+void Store::Seed(int64_t now) {
   users.push_back(MakeUser(1, "张伟", "13800000001", {Role::kParticipant}));
   users.push_back(MakeUser(2, "李娜", "13900000002", {Role::kOrganizer}));
   users.push_back(MakeUser(3, "刘洋", "13700000003", {Role::kChecker}));
@@ -104,7 +105,7 @@ void Store::Seed(long long now) {
   };
 
   auto add_type = [this](int activity_id, int session_id, const char* name,
-                         long long price_cents, int stock,
+                         int64_t price_cents, int stock,
                          TicketTypeStatus status) {
     TicketType t;
     t.id = next_ticket_type_id++;

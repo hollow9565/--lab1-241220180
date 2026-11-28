@@ -1,15 +1,16 @@
 // Copyright 2026 朱旭. All rights reserved.
 // 字符串与时间工具的实现。
 
-#include "domain/text_util.h"
+#include "src/domain/text_util.h"
 
+#include <windows.h>
+#include <cstdint>
 #include <cstdio>
 #include <cstdlib>
 #include <ctime>
 #include <sstream>
 #include <string>
 #include <vector>
-#include <windows.h>
 
 namespace ticket {
 
@@ -59,21 +60,21 @@ std::string Sanitize(const std::string& s) {
   return out;
 }
 
-std::string Money(long long cents) {
+std::string Money(int64_t cents) {
   char buf[64];
   std::snprintf(buf, sizeof(buf), "¥%lld.%02lld", cents / 100,
                 (cents < 0 ? -cents : cents) % 100);
   return buf;
 }
 
-std::string MoneyPlain(long long cents) {
+std::string MoneyPlain(int64_t cents) {
   char buf[64];
   std::snprintf(buf, sizeof(buf), "%lld.%02lld", cents / 100,
                 (cents < 0 ? -cents : cents) % 100);
   return buf;
 }
 
-std::string DateOf(long long epoch) {
+std::string DateOf(int64_t epoch) {
   std::time_t t = static_cast<std::time_t>(epoch);
   std::tm tm_val = {};
   localtime_s(&tm_val, &t);
@@ -83,7 +84,7 @@ std::string DateOf(long long epoch) {
   return buf;
 }
 
-std::string DateTimeOf(long long epoch) {
+std::string DateTimeOf(int64_t epoch) {
   std::time_t t = static_cast<std::time_t>(epoch);
   std::tm tm_val = {};
   localtime_s(&tm_val, &t);
@@ -94,7 +95,7 @@ std::string DateTimeOf(long long epoch) {
   return buf;
 }
 
-std::string TimeOf(long long epoch) {
+std::string TimeOf(int64_t epoch) {
   std::time_t t = static_cast<std::time_t>(epoch);
   std::tm tm_val = {};
   localtime_s(&tm_val, &t);
@@ -103,7 +104,7 @@ std::string TimeOf(long long epoch) {
   return buf;
 }
 
-long long ParseDateTime(const std::string& text) {
+int64_t ParseDateTime(const std::string& text) {
   std::tm tm_val = {};
   int year = 0, month = 0, day = 0, hour = 0, minute = 0;
   if (std::sscanf(text.c_str(), "%d-%d-%d %d:%d", &year, &month, &day, &hour,
@@ -116,7 +117,7 @@ long long ParseDateTime(const std::string& text) {
   tm_val.tm_hour = hour;
   tm_val.tm_min = minute;
   tm_val.tm_isdst = -1;
-  return static_cast<long long>(std::mktime(&tm_val));
+  return static_cast<int64_t>(std::mktime(&tm_val));
 }
 
 int Utf8Length(const std::string& s) {
@@ -151,7 +152,7 @@ std::string ToUtf8(const std::wstring& wide) {
 
 std::string IntToStr(int v) { return std::to_string(v); }
 
-std::string LlToStr(long long v) { return std::to_string(v); }
+std::string LlToStr(int64_t v) { return std::to_string(v); }
 
 int StrToInt(const std::string& s, int fallback) {
   try {
@@ -161,7 +162,7 @@ int StrToInt(const std::string& s, int fallback) {
   }
 }
 
-long long StrToLl(const std::string& s, long long fallback) {
+int64_t StrToLl(const std::string& s, int64_t fallback) {
   try {
     return std::stoll(s);
   } catch (...) {

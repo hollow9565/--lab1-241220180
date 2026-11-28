@@ -2,12 +2,13 @@
 // 平台管理端：活动审核、退款处理与审计日志。
 
 #include <algorithm>
+#include <cstdint>
 #include <functional>
 #include <string>
 #include <utility>
 #include <vector>
-#include "domain/text_util.h"
-#include "ui/view.h"
+#include "src/domain/text_util.h"
+#include "src/ui/view.h"
 
 namespace ticket {
 namespace ui {
@@ -140,7 +141,7 @@ void DrawAdminRefund(AppState& state, Ui& ui, const Rect& area) {
       {"退款失败", IntToStr(failed), kDanger},
       {"累计退款额",
        Money([&store]() {
-         long long sum = 0;
+         int64_t sum = 0;
          for (const auto& r : store.refunds) {
            if (r.status == RefundStatus::kRefunded) sum += r.amount_cents;
          }

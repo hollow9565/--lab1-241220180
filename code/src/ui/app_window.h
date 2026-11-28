@@ -1,13 +1,13 @@
 // Copyright 2026 朱旭. All rights reserved.
 // 主窗口：双缓冲绘制、侧边栏与顶栏、点击与键盘事件分发。
 
-#ifndef TICKET_UI_APP_WINDOW_H_
-#define TICKET_UI_APP_WINDOW_H_
+#ifndef SRC_UI_APP_WINDOW_H_
+#define SRC_UI_APP_WINDOW_H_
 
+#include <windows.h>
 #include <string>
 #include <vector>
-#include <windows.h>
-#include "ui/view.h"
+#include "src/ui/view.h"
 
 namespace ticket {
 namespace ui {
@@ -46,4 +46,4 @@ class AppWindow {
 }  // namespace ui
 }  // namespace ticket
 
-#endif  // TICKET_UI_APP_WINDOW_H_
+#endif  // SRC_UI_APP_WINDOW_H_

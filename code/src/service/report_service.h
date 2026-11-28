@@ -1,11 +1,12 @@
 // Copyright 2026 朱旭. All rights reserved.
 // 统计与导出：有效签到率口径、名单脱敏导出（REQ-028、REQ-029）。
 
-#ifndef TICKET_SERVICE_REPORT_SERVICE_H_
-#define TICKET_SERVICE_REPORT_SERVICE_H_
+#ifndef SRC_SERVICE_REPORT_SERVICE_H_
+#define SRC_SERVICE_REPORT_SERVICE_H_
 
+#include <cstdint>
 #include <string>
-#include "core.h"
+#include "src/core.h"
 
 namespace ticket {
 
@@ -16,7 +17,7 @@ struct ActivityStats {
   int refunded = 0;
   int waitlist_total = 0;
   int waitlist_promoted = 0;
-  long long revenue_cents = 0;
+  int64_t revenue_cents = 0;
   double checkin_rate = 0.0;
   double absent_rate = 0.0;
   double waitlist_rate = 0.0;
@@ -39,4 +40,4 @@ class ReportService {
 
 }  // namespace ticket
 
-#endif  // TICKET_SERVICE_REPORT_SERVICE_H_
+#endif  // SRC_SERVICE_REPORT_SERVICE_H_
