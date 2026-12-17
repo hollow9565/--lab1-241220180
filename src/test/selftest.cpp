@@ -194,6 +194,7 @@ void TestIdempotency() {
   OrderOutcome b = app->trade.CreateOrder(3, vip, 1, people, "REQ-IDEM-1");
   VERIFY(b.ok);
   VERIFY(a.order != nullptr && b.order != nullptr);
+  if (a.order == nullptr || b.order == nullptr) return;
   VERIFY(a.order->order_no == b.order->order_no);
 }
 
@@ -311,6 +312,7 @@ void TestWaitlistPromotion() {
                        ? nullptr
                        : &app->core.store.refunds.back();
   VERIFY(refund != nullptr);
+  if (refund == nullptr) return;
   VERIFY(app->refund.Execute(refund->refund_no).ok);
 
   bool promoted = false;

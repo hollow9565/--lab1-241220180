@@ -1,0 +1,35 @@
+name: C++ CI
+
+on:
+  push:
+    branches: [ lab4 ]
+  pull_request:
+    branches: [ lab4 ]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    # 项目使用 Win32 / GDI 和 MSVC，必须在 Windows 上构建
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Build
+        shell: cmd
+        run: build.bat
+
+      - name: Run unit tests
+        shell: cmd
+        run: |
+          build\ticket_tests.exe
+          build\ticket_trade_tests.exe
+
+      - name: Run integration test
+        shell: cmd
+        run: build\ticket_integration.exe

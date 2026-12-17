@@ -1,9 +1,0 @@
-/build/
-/data/
-/shots/
-*.obj
-*.exe
-*.pdb
-*.ilk
-*.bmp
-*_log.txt
