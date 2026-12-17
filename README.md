@@ -45,7 +45,7 @@ build\ticket_gui.exe --shot shots   :: 导出各视图截图（BMP）
 ## 实验四相关
 
 - 静态分析：Cppcheck 2.23.0（记录见 `../analyze/CppCheck`）
-- 大语言模型分析：记录见 `../analyze/ChatGPT`
+- 大语言模型分析：由本会话使用的 DeepSeek 完成，记录见 `../analyze/DeepSeek`
 - 形式化验证：ESBMC 8.9.0，库存模型与缓冲区模型见 `../analyze/ESBMC`
 - 模糊测试：libFuzzer（Clang 23 / llvm-mingw）与 ASan，用例与日志见 `../test/fuzz`
 - 缺陷修复：`src/service/legacy_diagnostics.cpp` 中植入的内存安全缺陷均已修复
