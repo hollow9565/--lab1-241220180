@@ -1,5 +1,7 @@
+# 工作流名称
 name: C++ CI
 
+# 触发条件：推送到 lab4 分支、向 lab4 分支提 PR，或手动触发
 on:
   push:
     branches: [ lab4 ]
@@ -9,27 +11,32 @@ on:
 
 jobs:
   build-and-test:
-    # 项目使用 Win32 / GDI 和 MSVC，必须在 Windows 上构建
+    # 项目使用 Win32 API / GDI 与 MSVC，必须在 Windows Runner 上构建
     runs-on: windows-latest
     steps:
+      # 第一步：检出代码
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # 第二步：配置 MSVC 环境（x64）
       - name: Configure MSVC
         uses: ilammy/msvc-dev-cmd@v1
         with:
           arch: x64
 
+      # 第三步：编译 GUI 与三个测试程序
       - name: Build
         shell: cmd
         run: build.bat
 
+      # 第四步：运行全部单元测试
       - name: Run unit tests
         shell: cmd
         run: |
           build\ticket_tests.exe
           build\ticket_trade_tests.exe
 
+      # 第五步：运行集成测试
       - name: Run integration test
         shell: cmd
         run: build\ticket_integration.exe
