@@ -1,42 +1,55 @@
 # 活动票务与报名系统（桌面版）
 
 软件工程实验三：把实验二的 UML 设计实现为 C++17 桌面应用。
+实验四：在同一个项目上完成静态分析、LLM 分析、形式化验证、单元/集成/模糊测试、
+缺陷修复与 GitHub Actions 持续集成。
 
 ## 技术栈
 
 - 语言：C++17（无第三方库）
 - 界面：Win32 API + GDI 手写绘制（立即模式控件）
-- 编译器：Visual Studio 2022 MSVC 14.41
+- 编译器：Visual Studio 2022 MSVC（通过 vswhere 自动定位）
 - 存储：TSV 文本文件（`data/` 目录）
-- 测试：内置单元测试（14 组、100 个断言）
+- 测试：原有 14 组、100 个断言；交易子功能 16 个用例；集成测试 33 个断言
 
 ## 目录结构
 
 ```
-code/
-├── build.bat            构建脚本（生成 GUI 与测试两个可执行文件）
-├── CPPLINT.cfg          代码风格检查配置
+.
+├── .github/workflows/ci.yml   GitHub Actions CI 配置
+├── build.bat                  构建 GUI 与三个测试程序
+├── CPPLINT.cfg                代码风格检查配置
 ├── src/
-│   ├── main.cpp         入口（窗口 / --shot 截图 / --smoke 冒烟）
-│   ├── app.*            应用装配
-│   ├── core.*           核心（数据仓库 + 模拟时钟）
-│   ├── domain/          领域模型、时间与字符串工具
-│   ├── data/            数据仓库、TSV 持久化、演示数据
-│   ├── service/         10 个业务服务
-│   ├── ui/              主题、画布、控件、窗口与各角色视图
-│   └── test/            单元测试
-└── data/                运行期数据（首次运行自动生成演示数据）
+│   ├── main.cpp               入口（窗口 / --shot 截图 / --smoke 冒烟）
+│   ├── app.*                  应用装配
+│   ├── core.*                 核心（数据仓库 + 模拟时钟）
+│   ├── domain/                领域模型、时间与字符串工具
+│   ├── data/                  数据仓库、TSV 持久化、演示数据
+│   ├── service/               10 个业务服务 + 缺陷评估辅助函数
+│   ├── ui/                    主题、画布、控件、窗口与各角色视图
+│   └── test/                  单元测试、交易子功能测试、集成测试
+└── data/                      运行期数据（首次运行自动生成演示数据）
 ```
 
 ## 构建与运行
 
 ```bat
-cd code
 build.bat
 build\ticket_gui.exe            :: 启动桌面应用
-build\ticket_tests.exe          :: 运行单元测试
+build\ticket_tests.exe          :: 14 组单元测试（100 断言）
+build\ticket_trade_tests.exe    :: TradeService::CreateOrder 16 个用例
+build\ticket_integration.exe    :: 集成测试（33 断言，跨 10 个模块）
 build\ticket_gui.exe --shot shots   :: 导出各视图截图（BMP）
 ```
+
+## 实验四相关
+
+- 静态分析：Cppcheck 2.23.0（记录见 `../analyze/CppCheck`）
+- 大语言模型分析：记录见 `../analyze/ChatGPT`
+- 形式化验证：ESBMC 8.9.0，库存模型与缓冲区模型见 `../analyze/ESBMC`
+- 模糊测试：libFuzzer（Clang 23 / llvm-mingw）与 ASan，用例与日志见 `../test/fuzz`
+- 缺陷修复：`src/service/legacy_diagnostics.cpp` 中植入的内存安全缺陷均已修复
+- 持续集成：`.github/workflows/ci.yml` 在 `lab4` 分支上自动构建并运行全部测试
 
 ## 演示账号
 
