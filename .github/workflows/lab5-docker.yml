@@ -1,0 +1,33 @@
+name: Lab5 Docker CI
+
+on:
+  push:
+    branches: [ lab5 ]
+  workflow_dispatch:
+
+jobs:
+  build-and-run:
+    runs-on: ubuntu-latest
+    env:
+      COURSE_BOOTSTRAP_TOKEN: "0123456789012345678901234567890123456789012"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build --platform linux/amd64 -t lab5:local code
+
+      - name: Run container and check readiness
+        run: |
+          docker run -d --name lab5-test -p 127.0.0.1:8080:8080 \
+            --mount source=lab5-data,target=/data \
+            -e COURSE_BOOTSTRAP_TOKEN lab5:local
+          curl -i --retry 15 --retry-delay 1 --retry-connrefused \
+            http://127.0.0.1:8080/v1/ready
+          docker logs lab5-test
+
+      - name: Cleanup
+        if: always()
+        run: |
+          docker rm -f lab5-test || true
+          docker volume rm lab5-data || true

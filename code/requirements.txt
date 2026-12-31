@@ -1,0 +1,2 @@
+# This service uses only the Python 3.12 standard library.
+# No third-party packages are required; wheels/ is therefore empty.
