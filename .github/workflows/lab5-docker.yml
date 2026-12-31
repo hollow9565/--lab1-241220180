@@ -17,11 +17,20 @@ jobs:
       - name: Build image
         run: docker build --platform linux/amd64 -t lab5:local code
 
+      - name: Initialize data volume
+        run: |
+          docker volume create lab5-data
+          # Match the course judge: make the volume root writable by appuser.
+          docker run --rm --user 0:0 --entrypoint /bin/chmod \
+            -v lab5-data:/data lab5:local 1777 /data
+
       - name: Run container and check readiness
         run: |
           docker run -d --name lab5-test -p 127.0.0.1:8080:8080 \
             --mount source=lab5-data,target=/data \
             -e COURSE_BOOTSTRAP_TOKEN lab5:local
+          sleep 2
+          docker logs lab5-test || true
           curl -i --retry 15 --retry-delay 1 --retry-connrefused \
             http://127.0.0.1:8080/v1/ready
           docker logs lab5-test
